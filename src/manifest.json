@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Video Reframer & Default Controller",
+  "short_name": "Video Reframer",
+  "version": "1.1.0",
+  "description": "Fill ultrawide (21:9, 32:9) screens in YouTube fullscreen, remove black bars, and auto-select max video quality.",
+  "author": "BunRoo",
+  "homepage_url": "https://github.com/Tech-Gipsy/youtube-video-reframer-and-default-controller",
+  "minimum_chrome_version": "111",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApfqrC+0T3ngz0iltnoxT+twsan78/UFBj6/QWK8lS63xBIjvr4oCR5RIorZoS35JF9ZY2xLKnFY/dedreKaFTz1Bn63gtI6yOOFRJGMLrCX5M7zldgV3c3HzCZMBG2YZX9jCbE1VKg1kuMzFKXSpMIdB+lilFX8zhcAg2BXsqAMNY4x+rq4PhuDMIJEthqkb/Nuvq6A9BfU9ZCyFQ8/akZbMh58x0tyohUXP6H/e5Cx5OsyUypK4SzXKrFyBPaQg3FyjBs7CH+t/WS+257x8CeKW0g1NpzVYhR7NZL4sSpzdPv5lQrKbQCd/K2DV9dLq0X/AznbZH2opc1xnjhiQfwIDAQAB",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "YouTube Video Reframer",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*", "*://music.youtube.com/*"],
+      "js": ["shared/settings.js", "content/fill.js"],
+      "css": ["content/fill.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*", "*://music.youtube.com/*"],
+      "js": ["page/quality.js"],
+      "world": "MAIN",
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

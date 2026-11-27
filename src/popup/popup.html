@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>YouTube Video Reframer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Video Reframer</h1>
+
+    <h2>Fullscreen fill</h2>
+    <label class="option">
+      <input type="radio" name="mode" value="smart" /> Smart fill
+      <small>Fills the screen and removes black bars baked into the video</small>
+    </label>
+    <label class="option">
+      <input type="radio" name="mode" value="fill" /> Fill screen
+      <small>Zooms to fill and crops the edges, no distortion</small>
+    </label>
+    <label class="option">
+      <input type="radio" name="mode" value="stretch" /> Stretch
+      <small>Fills without cropping (distorts the image)</small>
+    </label>
+    <label class="option"><input type="radio" name="mode" value="off" /> Off</label>
+
+    <div class="row">
+      <label for="maxZoom">Max zoom: <b id="maxZoomValue"></b></label>
+      <input type="range" id="maxZoom" min="1.1" max="2.5" step="0.05" />
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="alsoWindowed" /> Also apply outside fullscreen</label>
+    </div>
+
+    <h2><label for="quality">Default video quality</label></h2>
+    <select id="quality">
+      <option value="max">Highest available</option>
+      <option value="hd2160">Up to 2160p (4K)</option>
+      <option value="hd1440">Up to 1440p</option>
+      <option value="hd1080">Up to 1080p</option>
+      <option value="hd720">Up to 720p</option>
+      <option value="large">Up to 480p</option>
+      <option value="off">Don't change (YouTube auto)</option>
+    </select>
+
+    <p class="hint">Shortcut on YouTube: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> cycles fill modes.</p>
+    <p class="footer">by <a href="https://bunroo.com" target="_blank" rel="noopener">BunRoo</a></p>
+
+    <script src="../shared/settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
